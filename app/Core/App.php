@@ -75,6 +75,12 @@ final class App
             $token = $_POST['_csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null);
             if (!self::session()->verifyCsrf(is_string($token) ? $token : null)) {
                 http_response_code(419);
+                $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
+                if (stripos($accept, 'application/json') !== false) {
+                    header('Content-Type: application/json; charset=utf-8');
+                    echo json_encode(['status' => 'error', 'message' => 'Token CSRF tidak valid atau kedaluwarsa.']);
+                    return false;
+                }
                 echo '<h1>419 Page Expired</h1><p>Token CSRF tidak valid atau sudah kedaluwarsa.</p>';
                 return false;
             }

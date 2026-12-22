@@ -1,0 +1,254 @@
+/* ==========================================================================
+   MathTIK Edu LMS — Forum Diskusi & Nested Replies Styles
+   ========================================================================== */
+
+.forum-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.forum-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.forum-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+}
+
+.forum-filter-chip.is-active,
+.forum-filter-chip:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+}
+
+.forum-compose-card {
+    border-radius: var(--radius-xl);
+    padding: 1.15rem;
+    margin-bottom: 1.1rem;
+}
+
+.forum-thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.forum-thread-card {
+    border-radius: var(--radius-lg);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.forum-author-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.forum-author-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.forum-avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.role-badge--guru {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.role-badge--admin {
+    background: var(--color-xp-soft);
+    color: var(--color-xp);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.forum-stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+}
+
+.forum-stat-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.forum-like-btn,
+.forum-reply-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.36rem 0.72rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.forum-like-btn:hover,
+.forum-reply-trigger:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.forum-like-btn.is-liked {
+    background: var(--accent-primary-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.forum-code-block {
+    margin: 0.65rem 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #e2e8f0;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.forum-inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    padding: 0.12rem 0.38rem;
+    border-radius: 6px;
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+}
+
+/* Nested / Threaded Replies Visual Indentation (Level 1, Level 2, Level 3+) */
+.reply-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.reply-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.reply-node.depth-1 {
+    margin-left: 0;
+}
+
+.reply-node.depth-2 {
+    margin-left: 1.15rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid rgba(99, 102, 241, 0.35);
+}
+
+.reply-node.depth-3 {
+    margin-left: 1.15rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid rgba(16, 185, 129, 0.4);
+}
+
+@media (min-width: 641px) {
+    .reply-node.depth-2 {
+        margin-left: 1.85rem;
+        padding-left: 1rem;
+    }
+
+    .reply-node.depth-3 {
+        margin-left: 1.85rem;
+        padding-left: 1rem;
+    }
+}
+
+.reply-card {
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.reply-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.inline-reply-slot {
+    margin-top: 0.35rem;
+}
+
+.inline-reply-form {
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.inline-reply-form textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--input-bg);
+    resize: vertical;
+}
